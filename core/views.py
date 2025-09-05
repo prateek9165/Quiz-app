@@ -14,6 +14,8 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count
 import csv
 from io import TextIOWrapper
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Count
 
 # Create your views here.
 def home(request):
@@ -119,15 +121,15 @@ def attempt_quiz(request):
             # Update score
             if selected_option.is_correct:
                 request.session['score'] += 1
-            # Move to next question
-            request.session['question_index'] += 1
-            return redirect('attempt_quiz')
-        return render(request, 'core/quiz_attempt.html', {
-            'question': current_question,
-            'options': options,
-            'question_number': question_index + 1,
-            'total_questions': len(questions),
-        })
+        # Move to next question
+        request.session['question_index'] += 1
+        return redirect('attempt_quiz')
+    return render(request, 'core/quiz_attempt.html', {
+        'question': current_question,
+        'options': options,
+        'question_number': question_index + 1,
+        'total_questions': len(questions),
+    })
     
 #Results
 
@@ -307,8 +309,6 @@ def upload_quizzes_csv(request):
         return redirect('admin_manage_quizzes')
     return render(request, 'core/admin_upload_quizzes.html')
 
-from django.contrib.admin.views.decorators import staff_member_required
-from django.db.models import Count
 @staff_member_required
 def admin_dashboard(request):
     from .models import User, Quiz, Attempt
